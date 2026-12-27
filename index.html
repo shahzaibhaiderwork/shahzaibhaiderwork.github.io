@@ -490,6 +490,17 @@
   .gallery-grid figcaption{padding:16px 20px;color:var(--muted);font-size:.94rem}
   .gallery-grid figcaption b{color:var(--text)}
   @media(max-width:760px){.gallery-grid{grid-template-columns:1fr}}
+
+  /* human-feel pass: less glow, calmer motion */
+  .hero::before{opacity:.45}
+  .hero-grid-bg{opacity:.22}
+  .chip-float,.ring-badge svg{animation:none}
+  .marquee-track{animation-duration:46s}
+  .badge .dot{animation:none}
+  .outline{-webkit-text-stroke-width:1.4px}
+  .btn-red{box-shadow:none}
+  .card:hover{box-shadow:0 14px 34px rgba(0,0,0,.45)}
+  .filter.active{box-shadow:none}
 </style>
 </head>
 <body>
@@ -531,7 +542,7 @@
           <span class="line"><span class="outline">Designer &amp;</span></span>
           <span class="line"><span class="red-word">Video Editor</span></span>
         </h1>
-        <p class="lead fade-in d1">I'm Shahzaib Haider, a freelance designer and video editor based in Sheikhupura, Pakistan. I help small businesses promote their products through social media posts, engaging reels and WhatsApp catalogs.</p>
+        <p class="lead fade-in d1">I'm Shahzaib Haider, a freelance designer and video editor based in Sheikhupura, Pakistan. I make social media posts, reels and WhatsApp catalogs for small shops — the kind of content a customer actually stops and looks at.</p>
         <div class="hero-cta fade-in d2">
           <a class="btn btn-red" href="https://wa.me/923462603292" target="_blank" rel="noopener" aria-label="Message Shahzaib Haider on WhatsApp at 0346 2603292">WhatsApp Me <span class="arr">↗</span></a>
           <a class="btn btn-ghost" href="#work">View My Work</a>
@@ -568,7 +579,7 @@
     <div class="wrap">
       <div class="sec-head reveal">
         <div><span class="kicker">Sample Work</span><h2>Design &amp; Video <span class="outline">Samples</span></h2></div>
-        <p>Actual sample designs and a playable edited reel, so you can judge the style before we start. Every item here is a labelled sample. Tap any design to open it full size.</p>
+        <p>These are my actual sample designs and my own edited reel. Look at the work first, then decide. Every item here is a labelled sample. Tap any design to open it full size.</p>
       </div>
       <div class="gallery-grid">
         <figure class="reveal"><a href="sample-posts.jpg" target="_blank" rel="noopener" aria-label="Open full-size sample image"><img src="sample-posts.jpg" alt="Sample social media food posts: burger deal, pizza night and fresh coffee" loading="lazy"></a><figcaption><b>Social Media Posts — Sample</b><br>Deal posts for food businesses, designed for Instagram and Facebook.</figcaption></figure>
@@ -587,7 +598,7 @@
           <span class="kicker">Selected Work</span>
           <h2>Featured <span class="outline">Projects</span></h2>
         </div>
-        <p>Live projects and labelled sample concepts that show exactly what I can make for your shop or page.</p>
+        <p>My live projects, plus a few labelled sample concepts for shops and pages like yours.</p>
       </div>
 
       <div class="filters reveal" role="group" aria-label="Filter projects">
