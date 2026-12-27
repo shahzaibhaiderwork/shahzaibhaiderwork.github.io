@@ -191,7 +191,8 @@
   .hero-visual{position:relative;aspect-ratio:4/5;max-height:560px}
   .panel-main{position:absolute;inset:0;border-radius:26px;overflow:hidden;border:1px solid var(--line);
     background:linear-gradient(155deg,#1a0507 0%,#0d0d0f 52%,#16060a 100%)}
-  .panel-main::before{content:"";position:absolute;width:130%;aspect-ratio:1;border-radius:50%;right:-55%;top:-42%;
+  .panel-main img{width:100%;height:100%;object-fit:cover;object-position:center 30%}
+  .panel-main::before{opacity:.18;content:"";position:absolute;width:130%;aspect-ratio:1;border-radius:50%;right:-55%;top:-42%;
     background:radial-gradient(circle at 35% 35%,#ff4650,var(--red) 55%,#6d0208);filter:saturate(1.05);
     animation:float 7s ease-in-out infinite}
   .panel-main::after{content:"";position:absolute;inset:0;
@@ -540,13 +541,13 @@
           <span>Sheikhupura, Pakistan · working online</span>
         </div>
       </div>
-      <div class="hero-visual fade-in d3" aria-hidden="true">
+      <div class="hero-visual fade-in d3">
         <div class="ring-badge">
           <svg viewBox="0 0 120 120"><defs><path id="circ" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs>
             <text><textPath href="#circ">Shahzaib Haider • Portfolio • Work •</textPath></text></svg>
           <span class="core">✦</span>
         </div>
-        <div class="panel-main"></div>
+        <div class="panel-main"><img src="shahzaib.jpg" alt="Shahzaib Haider, freelance designer and video editor from Sheikhupura"></div>
         <div class="panel-tag"><b>2+ Years Building Websites</b><span>20+ practice projects — AI tools + my own coding</span></div>
         <div class="chip-float">
           <span class="ic">◆</span>
