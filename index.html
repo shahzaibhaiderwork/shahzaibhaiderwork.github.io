@@ -158,7 +158,7 @@
   #mobileMenu a small{color:var(--red-2);font-family:"Manrope",sans-serif;font-size:.78rem;font-weight:700}
 
   /* ---------- hero ---------- */
-  .hero{position:relative;padding:148px 0 84px;overflow:hidden}
+  .hero{position:relative;padding:128px 0 72px;overflow:hidden}
   .hero::before{content:"";position:absolute;inset:0;
     background:
       radial-gradient(720px 460px at 85% -5%,rgba(229,9,20,.24),transparent 62%),
@@ -173,7 +173,7 @@
     border-radius:999px;font-size:.83rem;font-weight:700;letter-spacing:.02em}
   .badge .dot{width:8px;height:8px;border-radius:50%;background:var(--red-2);animation:pulse 1.8s infinite}
   @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,42,50,.55)}70%{box-shadow:0 0 0 9px rgba(255,42,50,0)}100%{box-shadow:0 0 0 0 rgba(255,42,50,0)}}
-  .hero h1{font-size:clamp(3.1rem,8.5vw,6.4rem);font-weight:900;text-transform:uppercase;margin:26px 0 8px}
+  .hero h1{font-size:clamp(2.5rem,6.2vw,4.7rem);font-weight:900;text-transform:uppercase;margin:26px 0 8px}
   .hero h1 .line{display:block;overflow:hidden}
   .hero h1 .line>span{display:inline-block;transform:translateY(110%);animation:rise 1s var(--ease) forwards}
   .hero h1 .line:nth-child(2)>span{animation-delay:.14s}
@@ -191,11 +191,11 @@
   .hero-visual{position:relative;aspect-ratio:4/5;max-height:560px}
   .panel-main{position:absolute;inset:0;border-radius:26px;overflow:hidden;border:1px solid var(--line);
     background:linear-gradient(155deg,#1a0507 0%,#0d0d0f 52%,#16060a 100%)}
-  .panel-main img{width:100%;height:100%;object-fit:cover;object-position:center 30%}
-  .panel-main::before{opacity:.18;content:"";position:absolute;width:130%;aspect-ratio:1;border-radius:50%;right:-55%;top:-42%;
+  .panel-main img{width:100%;height:100%;object-fit:cover;object-position:center 22%}
+  .panel-main::before{display:none;content:"";position:absolute;width:130%;aspect-ratio:1;border-radius:50%;right:-55%;top:-42%;
     background:radial-gradient(circle at 35% 35%,#ff4650,var(--red) 55%,#6d0208);filter:saturate(1.05);
     animation:float 7s ease-in-out infinite}
-  .panel-main::after{content:"";position:absolute;inset:0;
+  .panel-main::after{display:none;content:"";position:absolute;inset:0;
     background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);
     background-size:44px 44px}
   @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(18px)}}
@@ -209,7 +209,7 @@
   .ring-badge text{font-size:10.5px;letter-spacing:3.2px;fill:#fff;font-family:"Archivo",sans-serif;font-weight:700;text-transform:uppercase}
   .ring-badge .core{position:absolute;inset:0;display:grid;place-items:center;color:var(--red-2);font-size:1.35rem}
   @keyframes spin{to{transform:rotate(360deg)}}
-  .chip-float{position:absolute;right:-14px;top:32%;z-index:3;background:#141416;border:1px solid var(--line);border-radius:14px;
+  .chip-float{position:absolute;right:-14px;top:14px;z-index:3;background:#141416;border:1px solid var(--line);border-radius:14px;
     padding:12px 16px;display:flex;gap:11px;align-items:center;box-shadow:0 22px 44px rgba(0,0,0,.55);animation:float 6s ease-in-out infinite reverse}
   .chip-float .ic{width:36px;height:36px;border-radius:10px;background:var(--red-dim);display:grid;place-items:center;color:var(--red-2)}
   .chip-float b{font-family:"Archivo",sans-serif;font-size:.92rem;display:block;line-height:1.25}
@@ -485,7 +485,8 @@
 
   .gallery-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
   .gallery-grid figure{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
-  .gallery-grid img,.gallery-grid video{width:100%;height:100%;max-height:420px;object-fit:cover;display:block;background:#000}
+  .gallery-grid img,.gallery-grid video{width:100%;aspect-ratio:4/3;object-fit:contain;display:block;background:#101010}
+  .gallery-grid a{display:block;cursor:zoom-in}
   .gallery-grid figcaption{padding:16px 20px;color:var(--muted);font-size:.94rem}
   .gallery-grid figcaption b{color:var(--text)}
   @media(max-width:760px){.gallery-grid{grid-template-columns:1fr}}
@@ -562,6 +563,22 @@
     <div class="marquee-track" id="marqueeTrack"></div>
   </div>
 
+  <!-- SAMPLE GALLERY -->
+  <section class="section" id="samples">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div><span class="kicker">Sample Work</span><h2>Design &amp; Video <span class="outline">Samples</span></h2></div>
+        <p>Actual sample designs and a playable edited reel, so you can judge the style before we start. Every item here is a labelled sample. Tap any design to open it full size.</p>
+      </div>
+      <div class="gallery-grid">
+        <figure class="reveal"><a href="sample-posts.jpg" target="_blank" rel="noopener" aria-label="Open full-size sample image"><img src="sample-posts.jpg" alt="Sample social media food posts: burger deal, pizza night and fresh coffee" loading="lazy"></a><figcaption><b>Social Media Posts — Sample</b><br>Deal posts for food businesses, designed for Instagram and Facebook.</figcaption></figure>
+        <figure class="reveal"><a href="sample-menu.jpg" target="_blank" rel="noopener" aria-label="Open full-size sample image"><img src="sample-menu.jpg" alt="Sample restaurant menu design for a fictional restaurant" loading="lazy"></a><figcaption><b>Restaurant Menu — Sample</b><br>Clean menu layout with sections, prices and food photography.</figcaption></figure>
+        <figure class="reveal"><a href="sample-boutique.png" target="_blank" rel="noopener" aria-label="Open full-size sample image"><img src="sample-boutique.png" alt="Sample boutique promotional post labelled sample" loading="lazy"></a><figcaption><b>Boutique Promo Post — Sample</b><br>Local shop announcement post with a clear WhatsApp call to action.</figcaption></figure>
+        <figure class="reveal"><video src="burger-sample.mp4" controls preload="metadata" playsinline aria-label="Sample burger reel edited by Shahzaib Haider"></video><figcaption><b>Short-Form Reel — Sample</b><br>My own edited burger reel. Press play to watch the cuts and captions.</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
   <!-- WORK -->
   <section class="section" id="work">
     <div class="wrap">
@@ -585,22 +602,6 @@
     </div>
   </section>
 
-
-  <!-- SAMPLE GALLERY -->
-  <section class="section" id="samples">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <div><span class="kicker">Sample Work</span><h2>Design &amp; Video <span class="outline">Samples</span></h2></div>
-        <p>Actual sample designs and a playable edited reel, so you can judge the style before we start. Every item here is a labelled sample.</p>
-      </div>
-      <div class="gallery-grid">
-        <figure class="reveal"><img src="sample-posts.jpg" alt="Sample social media food posts: burger deal, pizza night and fresh coffee" loading="lazy"><figcaption><b>Social Media Posts — Sample</b><br>Deal posts for food businesses, designed for Instagram and Facebook.</figcaption></figure>
-        <figure class="reveal"><img src="sample-menu.jpg" alt="Sample restaurant menu design for a fictional restaurant" loading="lazy"><figcaption><b>Restaurant Menu — Sample</b><br>Clean menu layout with sections, prices and food photography.</figcaption></figure>
-        <figure class="reveal"><img src="sample-boutique.png" alt="Sample boutique promotional post labelled sample" loading="lazy"><figcaption><b>Boutique Promo Post — Sample</b><br>Local shop announcement post with a clear WhatsApp call to action.</figcaption></figure>
-        <figure class="reveal"><video src="burger-sample.mp4" controls preload="metadata" playsinline aria-label="Sample burger reel edited by Shahzaib Haider"></video><figcaption><b>Short-Form Reel — Sample</b><br>My own edited burger reel. Press play to watch the cuts and captions.</figcaption></figure>
-      </div>
-    </div>
-  </section>
 
   <!-- SERVICES -->
   <section class="section alt" id="services">
@@ -756,7 +757,7 @@
      desc:"A sample menu and deal-post design made in Canva for a fictional fast-food shop, to show my design style.",
      art:"art-e", link:""},
     {n:"06", cat:"video sample", tag:"Sample Concept", title:"Short-Form Reel Edit", slot:"Sample concept", mock:"reel",
-     desc:"A sample concept for my short-form editing style — clean cuts, bold captions and a fast pace for reels and shorts.",
+     desc:"My own edited burger reel — press play to watch the clean cuts, bold captions and fast pace.",
      art:"art-f", link:""}
   ];
   var services = [
@@ -790,10 +791,7 @@
         '<span class="deal">Sample Design</span></div></div>';
     }
     if(p.mock === "reel"){
-      return '<div class="mock" aria-hidden="true"><div class="reel"><span class="play">Sample</span>' +
-        '<span class="rail">♡<br>◯<br>↗</span>' +
-        '<span class="cap">Clean cuts.<small>Bold captions · fast pace · sample concept</small></span>' +
-        '<span class="bar"><i></i></span></div></div>';
+      return '<div class="mock"><video src="burger-sample.mp4" controls preload="metadata" playsinline style="height:100%;max-height:260px;aspect-ratio:9/16;object-fit:contain;background:#000;border-radius:18px" aria-label="Playable sample burger reel edited by Shahzaib Haider"></video></div>';
     }
     var extra = p.mock === "restaurant"
       ? '<div class="mock-rows"><span>Family Deal <b>PKR 1,499</b></span><span>Burger Duo <b>PKR 799</b></span></div>'
@@ -864,7 +862,7 @@
   var progress = document.getElementById("progress");
   var toTop = document.getElementById("toTop");
   var navLinks = document.querySelectorAll("[data-nav]");
-  var sections = ["work","services","about","process","cv"].map(function(id){ return document.getElementById(id); });
+  var sections = ["samples","work","services","about","process","cv","contact"].map(function(id){ return document.getElementById(id); });
 
   function onScroll(){
     var y = window.scrollY;
@@ -876,7 +874,8 @@
     sections.forEach(function(sec){
       if(sec && sec.getBoundingClientRect().top <= window.innerHeight * 0.45) current = sec.id;
     });
-    navLinks.forEach(function(a){ a.classList.toggle("active", a.getAttribute("data-nav") === current); });
+    var navCurrent = current === "samples" ? "work" : current;
+    navLinks.forEach(function(a){ a.classList.toggle("active", a.getAttribute("data-nav") === navCurrent); });
   }
   window.addEventListener("scroll", onScroll, {passive:true});
   onScroll();
