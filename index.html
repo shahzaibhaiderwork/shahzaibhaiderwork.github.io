@@ -476,6 +476,11 @@
     .hero h1 .line>span{transform:none}
     .marquee-track{animation:none}
   }
+
+  .copy-btn{margin-left:10px;padding:7px 14px;border-radius:99px;border:1px solid var(--line);background:var(--panel);color:var(--text);font:inherit;font-size:.85rem;font-weight:700;cursor:pointer;vertical-align:middle}
+  .copy-btn:hover{border-color:rgba(255,42,50,.6)}
+  #toast{position:fixed;left:50%;bottom:84px;transform:translate(-50%,16px);background:#151517;border:1px solid rgba(255,42,50,.55);color:#fff;padding:12px 20px;border-radius:99px;font-weight:700;font-size:.92rem;opacity:0;pointer-events:none;transition:opacity .3s var(--ease),transform .3s var(--ease);z-index:200;box-shadow:0 18px 40px rgba(0,0,0,.5)}
+  #toast.show{opacity:1;transform:translate(-50%,0)}
 </style>
 </head>
 <body>
@@ -668,7 +673,7 @@
       </div>
       <div class="contact-links reveal" data-delay="3">
         <a class="mail" href="https://wa.me/923462603292" target="_blank" rel="noopener" aria-label="Message Shahzaib Haider on WhatsApp at 0346 2603292">WhatsApp only · 0346 2603292 <small>messages, not calls</small></a>
-        <a class="mail" href="mailto:work.shahzaibhaider@gmail.com" aria-label="Email Shahzaib Haider at work.shahzaibhaider@gmail.com">✉ work.shahzaibhaider@gmail.com</a>
+        <a class="mail" href="mailto:work.shahzaibhaider@gmail.com" aria-label="Email Shahzaib Haider at work.shahzaibhaider@gmail.com">✉ work.shahzaibhaider@gmail.com</a><button class="copy-btn" type="button" data-copy="work.shahzaibhaider@gmail.com" data-msg="Email copied">Copy email</button><button class="copy-btn" type="button" data-copy="03462603292" data-msg="WhatsApp number copied">Copy number</button>
         <nav class="social-row" aria-label="Shahzaib Haider professional profiles">
           <a class="social-pill" href="https://www.linkedin.com/in/shahzaib-haider-work/" target="_blank" rel="me noopener" aria-label="Shahzaib Haider on LinkedIn">LinkedIn <span class="arr">↗</span></a>
           <a class="social-pill" href="https://www.instagram.com/work.shahzaib/" target="_blank" rel="me noopener" aria-label="Shahzaib Haider work Instagram @work.shahzaib">Instagram @work.shahzaib <span class="arr">↗</span></a>
@@ -908,6 +913,15 @@
     glow.style.display = "none";
   }
 })();
+
+  var toast=document.createElement('div');toast.id='toast';toast.setAttribute('role','status');document.body.appendChild(toast);
+  var toastTimer;
+  function showToast(msg){toast.textContent=msg;toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(function(){toast.classList.remove('show')},2200)}
+  document.querySelectorAll('[data-copy]').forEach(function(btn){btn.addEventListener('click',function(){
+    var text=btn.getAttribute('data-copy'),msg=btn.getAttribute('data-msg')||'Copied';
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){showToast(msg)}).catch(function(){showToast(text)})}
+    else{showToast(text)}
+  })});
 </script>
 </body>
 </html>
